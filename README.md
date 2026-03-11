@@ -1,7 +1,3 @@
-# Sistema-de-Calculo-de-Seguro-Veicular
-
-
-
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -14,7 +10,7 @@ int main()
     int Tv, VB, id, eix, eixo;
     float e = 0,adC = 0, ADI = 0, custoC = 0, valorT;
     char a;
-    do{
+        do{
         printf("Selecione o tipo do veiculo:\n");
         printf("1. Passeio\n2. Carga Pesada\n3. Caminhonete\n4. Motocicleta (<1000cc)\n5. Motocicleta (1000cc+)\n");
         printf("Opcao: ");
@@ -45,7 +41,7 @@ int main()
             printf("[ERRO] Opcao invalida! Tente novamente.\n");
         }
     }while(id < 18 || id > 39);
-    if (id >= 18 && id <25){
+    if (id >= 18 && id <=25){
     ADI = VB * 0.15;
     } else if (id >= 25 && id <30) {
     ADI = VB * 0.10;
@@ -65,7 +61,7 @@ int main()
       if (eix == 1){
       custoC = VB * 0.10;
       }else if (eix == 2) custoC = VB * 0.20 ;
-       else custoC = VB * 2;
+       else custoC = VB * 1;
     }
     if (Tv == 4){
      do{
@@ -100,9 +96,9 @@ int main()
     printf("\ninsira o valor dos eixos:\n)");
     scanf("%d", &eixo);
       if (eix == 1){
-      custoC = VB * 0.03;
-      }else if (eix == 2) custoC = VB * 0.05 ;
-       else custoC = VB * (0.10 * eixo);
+      custoC = (VB * 0.03) * eixo;
+      }else if (eix == 2) custoC = (VB * 0.05) * eixo ;
+       else custoC = (VB * 0.10) * eixo;
     }
     if (Tv == 2){
      do{
@@ -121,9 +117,9 @@ int main()
     scanf("%d", &eixo);
 
       if (eix == 1){
-      custoC = VB * 0.03;
-      }else if (eix == 2) custoC = VB * 0.05 ;
-       else custoC = VB * (0.10 * eixo);
+      custoC = (VB * 0.03) * eixo;
+      }else if (eix == 2) custoC = (VB * 0.05) * eixo ;
+       else custoC = (VB * 0.10) * eixo;
     }
     if (Tv == 1){
      do{
@@ -140,17 +136,12 @@ int main()
       if (eix == 1){
       custoC = VB * 0.02;
       }else if (eix == 2) custoC = VB * 0.02 ;
-       else custoC = VB * 0.10;
+       else custoC = 10.00;
     }
 
 valorT = VB + adC + ADI + custoC;
-printf("Valor Base: %d\n", VB);
-printf("Valor do Adicional de Categoria: %.2f\n", adC);
-printf("Valor do Adicional de Idade: %d\n", id);
-printf("Valor da Cobertura do Plano: %d\n", eix);
-printf("Valor Total Final da Apólice: %.2f\n", valorT);
 
-
+printf("| Relatorio do contendo:\n| Valor Base: %d\n| Valor do Adicional de Categoria: %.2f\n| Valor do Adicional de Idade: %.2f\n| Valor da Cobertura do Plano: %.2f\n| Valor Total Final da Apolice: %.2f", VB, adC, ADI, custoC, valorT);
 
 
 
